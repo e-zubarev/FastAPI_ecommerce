@@ -3,6 +3,7 @@ from .products import Product, ProductCreate, ProductUpdate, ProductList, Produc
 from .users import User, UserCreate, Token, RefreshTokenRequest, RefreshTokenResponse, AccessTokenResponse
 from .reviews import ReviewCreate, Review
 from .carts import Cart, CartItem, CartItemCreate, CartItemUpdate
+from .orders import Order, OrderItem, OrderList
 
 __all__ = [
     'Cart',
@@ -12,6 +13,9 @@ __all__ = [
     'Category',
     'CategoryCreate',
     'CategoryUpdate',
+    'Order',
+    'OrderItem',
+    'OrderList',
     'Product',
     'ProductCreate',
     'ProductUpdate',

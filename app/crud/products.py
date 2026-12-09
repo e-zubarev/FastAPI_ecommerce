@@ -1,4 +1,5 @@
 from datetime import timedelta
+from decimal import Decimal
 from collections.abc import Sequence
 
 from sqlalchemy import desc, exists, func, insert, select, update
@@ -189,6 +190,31 @@ async def update_product_rating(
     )
 
     await db.execute(stmt)
+
+
+async def decrease_stock(
+        db: AsyncSession,
+        *,
+        product_id: int,
+        quantity: int
+) -> Decimal | None:
+    """
+    Уменьшить остаток товара и вернуть цену.
+    В случае, если остатка не хватает - вернуть None
+    """
+    stmt = (
+        update(models.Product)
+        .where(
+            models.Product.id == product_id,
+            models.Product.is_active,
+            models.Product.stock >= quantity
+        )
+        .values(stock=models.Product.stock - quantity)
+        .returning(models.Product.price)
+        .execution_options(synchronize_session=False)
+    )
+
+    return await db.scalar(stmt)
 
 
 async def delete_product(

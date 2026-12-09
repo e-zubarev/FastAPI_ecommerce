@@ -95,7 +95,17 @@ PRODUCT_NOT_FOUND = HTTPException(
 
 INVALID_PRICE_RANGE = HTTPException(
     status_code=status.HTTP_400_BAD_REQUEST,
-    detail="Минимальная цена не может быть больше максимальной",
+    detail='Minimum price cannot exceed maximum price'
+)
+
+PRODUCT_UNAVAILABLE = HTTPException(
+    status_code=status.HTTP_400_BAD_REQUEST,
+    detail='Product {product_name} is unavailable'
+)
+
+INSUFFICIENT_STOCK = HTTPException(
+    status_code=status.HTTP_400_BAD_REQUEST,
+    detail='Not enough stock for product {product_name}',
 )
 
 
@@ -103,7 +113,7 @@ INVALID_PRICE_RANGE = HTTPException(
 
 DUPLICATE_REVIEW = HTTPException(
     status_code=status.HTTP_409_CONFLICT,
-    detail="You have already reviewed this product. You can only edit your existing review."
+    detail='You have already reviewed this product. You can only edit your existing review'
 )
 
 NOT_REVIEW_OWNER = HTTPException(
@@ -113,7 +123,7 @@ NOT_REVIEW_OWNER = HTTPException(
 
 REVIEW_NOT_FOUND = HTTPException(
     status_code=status.HTTP_404_NOT_FOUND,
-    detail="Review not found or inactive"
+    detail='Review not found or inactive'
 )
 
 
@@ -124,6 +134,11 @@ CART_ITEM_NOT_FOUND = HTTPException(
     detail='Cart item not found'
 )
 
+CART_EMPTY = HTTPException(
+    status_code=status.HTTP_400_BAD_REQUEST,
+    detail='Cart is empty'
+)
+
 
 # Исключения базы данных
 
@@ -131,3 +146,16 @@ DB_INTEGRITY_VIOLATED = HTTPException(
     status_code=status.HTTP_400_BAD_REQUEST,
     detail="Database integrity constraints violated."
 )
+
+
+class DomainError(Exception):
+    def __init__(self, http_exception: HTTPException, **params):
+        if params:
+            self.http_exception = HTTPException(
+                status_code=http_exception.status_code,
+                detail=http_exception.detail.format(**params),
+                headers=http_exception.headers
+            )
+        else:
+            self.http_exception = http_exception
+        super().__init__(http_exception.detail)

@@ -26,6 +26,7 @@ app.include_router(routers.products)
 app.include_router(routers.users)
 app.include_router(routers.reviews)
 app.include_router(routers.carts)
+app.include_router(routers.orders)
 
 
 @app.get('/')

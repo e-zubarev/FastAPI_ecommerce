@@ -35,12 +35,19 @@ from .carts import (
     upsert_cart_item,
     update_cart_item,
 )
+from .orders import (
+    create_order,
+    create_order_from_cart,
+    get_order
+)
 
 __all__ = [
     'check_category_exists',
     'check_email_exists',
     'check_product_exists',
     'create_category',
+    'create_order',
+    'create_order_from_cart',
     'create_product',
     'create_review',
     'create_user',
@@ -50,6 +57,7 @@ __all__ = [
     'delete_review',
     'get_cart_items',
     'get_categories',
+    'get_order',
     'get_product',
     'get_products',
     'get_product_rating',
